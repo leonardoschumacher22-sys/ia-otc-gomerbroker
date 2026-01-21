@@ -94,3 +94,4 @@ st.info("Este painel está espelhando os sinais capturados via Console no seu na
 # Comando para atualizar a página automaticamente
 time.sleep(2)
 st.rerun()
+
