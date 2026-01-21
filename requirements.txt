@@ -3,4 +3,7 @@ pandas
 pandas_ta
 yfinance
 scikit-learn
+
 numpy
+streamlit
+pandas
