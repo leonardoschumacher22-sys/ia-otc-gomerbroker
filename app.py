@@ -52,4 +52,45 @@ with col2:
             
             st.warning("⚠️ Entre na corretora agora e aguarde o fechamento da vela.")
             
+
         time.sleep(60) # Espera 1 minuto para o próximo sinal
+import streamlit as st
+import pandas as pd
+import time
+
+# Configuração Visual Neon
+st.set_page_config(page_title="IA MONITOR - GOMERBROKER", layout="wide")
+
+st.markdown("""
+    <style>
+    .main { background-color: #06090f; color: #ffffff; }
+    .signal-card { 
+        padding: 30px; border-radius: 20px; text-align: center;
+        border: 2px solid #00ffcc; background: rgba(0, 255, 204, 0.1);
+        font-size: 50px; font-weight: bold;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+st.title("📡 PAINEL DE RECEBIMENTO - MODO PRO")
+
+# Simulador de recepção de dados (Para o Streamlit ler o que vem do navegador)
+# Em um cenário real, aqui usaríamos st.connection('supabase')
+if 'sinal' not in st.session_state:
+    st.session_state.sinal = "AGUARDANDO..."
+    st.session_state.conf = "0%"
+
+col1, col2 = st.columns([2, 1])
+
+with col1:
+    st.markdown(f'<div class="signal-card">{st.session_state.sinal}</div>', unsafe_allow_html=True)
+
+with col2:
+    st.metric("CONFIANÇA", st.session_state.conf)
+    st.write("Ativo: EUR/USD (OTC)")
+
+st.info("Este painel está espelhando os sinais capturados via Console no seu navegador.")
+
+# Comando para atualizar a página automaticamente
+time.sleep(2)
+st.rerun()
